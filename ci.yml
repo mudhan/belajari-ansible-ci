@@ -1,0 +1,14 @@
+name: Ansible Verification
+on: [push]
+jobs:
+  test-playbook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+     
+      - name: Install Ansible
+        run: pip install ansible
+      - name: Create Dummy Inventory
+        run: echo "localhost ansible_connection=local" > hosts
+      - name: Check Syntax (site.yml)
+        run: ansible-playbook -i hosts site.yml --syntax-check
